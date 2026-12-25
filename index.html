@@ -12,32 +12,30 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:"DM Sans",sans-serif;background:radial-gradient(circle at 8% 8%,#fff 0 8%,transparent 30%),linear-gradient(145deg,#fffaf5,#fff0f3 55%,#f8e8eb);min-height:100vh}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#d99aa8 .7px,transparent .7px);background-size:17px 17px;z-index:-1}
 .wrap{max-width:780px;margin:auto;padding:18px 15px 55px}.hero{text-align:center;padding:42px 12px 27px;position:relative}.eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--rose);font-weight:700}.hero h1{font:500 clamp(39px,9vw,64px)/1.08 "Playfair Display",serif;color:var(--deep);margin:13px 0}.hero h1 em{color:var(--pink);font-weight:500}.hero p{max-width:440px;margin:0 auto;color:#8d7279;font-size:13px;line-height:1.8}.doodle{font:30px "Caveat";color:var(--rose);margin-top:8px}.flower{position:absolute;font-size:28px;opacity:.8}.f1{left:7%;top:20px}.f2{right:7%;bottom:20px}.nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 18px}.nav a{font-size:11px;color:var(--deep);text-decoration:none;background:#fff9;border:1px solid var(--line);padding:9px 13px;border-radius:99px}
-.card{background:#ffffffd9;border:1px solid #f0dce1;border-radius:25px;padding:22px;margin:15px 0;box-shadow:0 12px 32px #9c63700d;backdrop-filter:blur(8px)}.cardHead{display:flex;align-items:center;gap:11px;margin-bottom:6px}.sticker{width:39px;height:39px;border-radius:14px;background:#fff0f3;display:grid;place-items:center;font-size:20px}.card h2{font:500 25px "Playfair Display",serif;color:var(--deep);margin:0}.desc{font-size:12px;line-height:1.7;color:#967b82;margin:7px 0 16px}label{display:block;font-size:11px;font-weight:700;color:#8a6871;margin:14px 0 7px}input,textarea{width:100%;border:1px solid var(--line);border-radius:13px;padding:13px 14px;background:#fffdfc;color:var(--ink);font:13px "DM Sans";outline:none}input:focus,textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px #e89aaa20}button{border:0;border-radius:99px;padding:12px 17px;background:var(--rose);color:white;font:600 12px "DM Sans";cursor:pointer;transition:.18s}button:hover{transform:translateY(-1px);filter:brightness(1.03)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}.secondary{background:#fff0f3;color:var(--deep);border:1px solid #f0d5dc}.softgreen{background:#edf2e9;color:#53694d;border:1px solid #dce7d6}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.cameraBox{background:#33272b;border-radius:20px;overflow:hidden;min-height:230px;display:grid;place-items:center;margin-top:14px;position:relative}.cameraBox video{width:100%;max-height:460px;aspect-ratio:4/3;object-fit:cover;display:block}.placeholder{padding:38px 18px;text-align:center;color:#ffeef1;font-size:13px;line-height:1.8}.camTip{font-size:10px;color:#a88890;margin-top:10px}.status{font-size:11px;line-height:1.6;color:#97727c;margin-top:10px;min-height:17px}.polaroidStage{display:none;justify-content:center;padding:15px 0 3px}.polaroid{width:min(78%,330px);background:#fff;padding:10px 10px 17px;box-shadow:0 8px 24px #59323c25;transform:rotate(-1deg)}.polaroid img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;background:#f8edf0}.polaroid .caption{font:600 22px "Caveat";text-align:center;color:#79535e;padding-top:7px}.polaroid .date{font:9px "DM Sans";letter-spacing:1px;text-align:center;color:#b38d97;margin-top:1px}.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:15px}.gallery .polaroid{width:100%;padding:7px 7px 12px;transform:rotate(-1deg)}.gallery .polaroid:nth-child(even){transform:rotate(1.3deg)}.gallery .polaroid .caption{font-size:18px}.gallery .polaroid .date{font-size:8px}.wish{border-bottom:1px dashed #ecd8de;padding:13px 2px}.wish:last-child{border:0}.wish strong{font-size:12px;color:var(--deep)}.wish p{font-size:12px;line-height:1.7;margin:5px 0 0;white-space:pre-wrap}.voiceItem{background:#fff7f8;border:1px solid var(--line);padding:12px;border-radius:15px;margin:10px 0}.voiceItem strong{font-size:12px;color:var(--deep)}audio{width:100%;height:34px;margin-top:8px}.recordDot{display:inline-block;width:8px;height:8px;background:#d95e73;border-radius:50%;margin-right:6px}.recording{color:#c34e68;font-weight:700}.divider{height:1px;background:#f2e4e7;margin:18px 0}.footer{text-align:center;padding:25px 8px;color:#a18189;font-size:11px;line-height:1.8}.footer b{font:20px "Caveat";color:var(--rose)}.tag{display:inline-block;border-radius:99px;padding:6px 10px;background:#f9edf0;color:#a66b7a;font-size:10px;margin-top:8px}
-@media(min-width:620px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.card{padding:27px}.hero{padding-top:52px}}
+.card{background:#ffffffd9;border:1px solid #f0dce1;border-radius:25px;padding:22px;margin:15px 0;box-shadow:0 12px 32px #9c63700d;backdrop-filter:blur(8px)}.cardHead{display:flex;align-items:center;gap:11px;margin-bottom:6px}.sticker{width:39px;height:39px;border-radius:14px;background:#fff0f3;display:grid;place-items:center;font-size:20px}.card h2{font:500 25px "Playfair Display",serif;color:var(--deep);margin:0}.desc{font-size:12px;line-height:1.7;color:#967b82;margin:7px 0 16px}label{display:block;font-size:11px;font-weight:700;color:#8a6871;margin:14px 0 7px}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:13px;padding:13px 14px;background:#fffdfc;color:var(--ink);font:13px "DM Sans";outline:none}input:focus,textarea:focus,select:focus{border-color:var(--pink);box-shadow:0 0 0 3px #e89aaa20}.choiceGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.polaroid.frame-blush{background:#f9e5e9}.polaroid.frame-film{background:#29252a;color:#fff}.polaroid.frame-film .caption{color:#fff}.polaroid.frame-film .date{color:#e7c5ce}.polaroid.frame-cream{background:#f3ead8}.polaroid.frame-cream .caption{color:#725b43}.polaroid.frame-cream .date{color:#a38a68}button{border:0;border-radius:99px;padding:12px 17px;background:var(--rose);color:white;font:600 12px "DM Sans";cursor:pointer;transition:.18s}button:hover{transform:translateY(-1px);filter:brightness(1.03)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}.secondary{background:#fff0f3;color:var(--deep);border:1px solid #f0d5dc}.softgreen{background:#edf2e9;color:#53694d;border:1px solid #dce7d6}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.cameraBox{background:#33272b;border-radius:20px;overflow:hidden;min-height:230px;display:grid;place-items:center;margin-top:14px;position:relative}.cameraBox video{width:100%;max-height:460px;aspect-ratio:4/3;object-fit:cover;display:block}.placeholder{padding:38px 18px;text-align:center;color:#ffeef1;font-size:13px;line-height:1.8}.camTip{font-size:10px;color:#a88890;margin-top:10px}.status{font-size:11px;line-height:1.6;color:#97727c;margin-top:10px;min-height:17px}.polaroidStage{display:none;justify-content:center;padding:15px 0 3px}.polaroid{width:min(78%,330px);background:#fff;padding:10px 10px 17px;box-shadow:0 8px 24px #59323c25;transform:rotate(-1deg)}.polaroid img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;background:#f8edf0}.polaroid .caption{font:600 22px "Caveat";text-align:center;color:#79535e;padding-top:7px}.polaroid .date{font:9px "DM Sans";letter-spacing:1px;text-align:center;color:#b38d97;margin-top:1px}.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:15px}.gallery .polaroid{width:100%;padding:7px 7px 12px;transform:rotate(-1deg)}.gallery .polaroid:nth-child(even){transform:rotate(1.3deg)}.gallery .polaroid .caption{font-size:18px}.gallery .polaroid .date{font-size:8px}.wish{border-bottom:1px dashed #ecd8de;padding:13px 2px}.wish:last-child{border:0}.wish strong{font-size:12px;color:var(--deep)}.wish p{font-size:12px;line-height:1.7;margin:5px 0 0;white-space:pre-wrap}.footer{text-align:center;padding:25px 8px;color:#a18189;font-size:11px;line-height:1.8}.footer b{font:20px "Caveat";color:var(--rose)}.tag{display:inline-block;border-radius:99px;padding:6px 10px;background:#f9edf0;color:#a66b7a;font-size:10px;margin-top:8px}
+@media(max-width:390px){.choiceGrid{grid-template-columns:1fr}.card{padding:18px}.hero{padding-top:30px}.actions button{flex:1 1 auto}}@media(min-width:620px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.card{padding:27px}.hero{padding-top:52px}}
 </style>
 </head>
 <body><main class="wrap">
 <header class="hero"><span class="flower f1">✿</span><span class="flower f2">♡</span><div class="eyebrow">A little piece of forever</div><h1>Raihan <em>&</em> Erlinda</h1><p>Terima kasih sudah menjadi bagian dari hari bahagia kami.<br>Abadikan momen, tinggalkan cerita, dan kirimkan doa terbaikmu ♡</p><div class="doodle">our wedding memories ✧</div></header>
-<nav class="nav"><a href="#camera">📸 Photo booth</a><a href="#gallerySection">♡ Galeri</a><a href="#voice">🎙 Voice wishes</a><a href="#wishesSection">💌 Ucapan</a></nav>
+<nav class="nav"><a href="#camera">📸 Photo booth</a><a href="#gallerySection">♡ Galeri</a><a href="#wishesSection">💌 Kartu ucapan</a></nav>
 <section class="card" id="camera"><div class="cardHead"><div class="sticker">📸</div><h2>Mini Photo Booth</h2></div><p class="desc">Pilih kamera, bergaya paling manis, lalu cetak kenanganmu dalam bingkai Polaroid!</p>
 <label for="guestName">Nama kamu</label><input id="guestName" maxlength="60" placeholder="Contoh: Dinda & keluarga">
+<div class="choiceGrid"><div><label for="frameStyle">Pilih bingkai Polaroid</label><select id="frameStyle"><option value="classic">Classic White</option><option value="blush">Blush Pink</option><option value="film">Midnight Film</option><option value="cream">Vintage Cream</option></select></div><div><label for="photoEffect">Pilih efek foto</label><select id="photoEffect"><option value="none">Original</option><option value="warm">Warm Glow</option><option value="vintage">Vintage</option><option value="mono">Black & White</option><option value="soft">Soft Dream</option></select></div></div>
 <div class="cameraBox" id="cameraBox"><div class="placeholder" id="cameraPlaceholder">♡<br>Kamera siap menangkap senyummu<br><small>Tekan tombol “Buka kamera” untuk mulai</small></div></div>
 <div class="actions"><button id="openCamera">♡ Buka kamera</button><button id="switchCamera" class="secondary" disabled>↻ Ganti kamera</button><button id="takePhoto" class="secondary" disabled>✧ Jepret!</button><button id="retake" class="secondary" hidden>Foto ulang</button><button id="savePhoto" disabled hidden>Simpan Polaroid ♡</button></div>
 <div class="camTip">Tips: izinkan akses kamera di browser. Kamera depan aktif sebagai pilihan awal.</div><div class="status" id="cameraStatus" aria-live="polite"></div>
-<div class="polaroidStage" id="polaroidStage"><div class="polaroid"><img id="previewImg" alt="Pratinjau Polaroid"><div class="caption">Raihan & Erlinda ♡</div><div class="date">A DAY TO REMEMBER</div></div></div><canvas id="canvas" hidden></canvas></section>
+<div class="polaroidStage" id="polaroidStage"><div class="polaroid" id="previewFrame"><img id="previewImg" alt="Pratinjau Polaroid"><div class="caption">Raihan & Erlinda ♡</div><div class="date">A DAY TO REMEMBER</div></div></div><canvas id="canvas" hidden></canvas></section>
 <section class="card" id="gallerySection"><div class="cardHead"><div class="sticker">🖼️</div><h2>Little Memories</h2></div><p class="desc">Potongan momen manis yang dibagikan para tamu.</p><div class="gallery" id="gallery"></div><div class="status" id="galleryStatus">Memuat galeri...</div><div class="actions"><button class="secondary" id="refreshGallery">Muat ulang galeri</button></div></section>
-<section class="card" id="voice"><div class="cardHead"><div class="sticker">🎙️</div><h2>Voice Wishes</h2></div><p class="desc">Kirim ucapan lewat suara. Ceritakan doa dan harapanmu untuk kami—suara kalian akan jadi kenangan yang bisa diputar kembali.</p>
-<label for="voiceName">Nama kamu</label><input id="voiceName" maxlength="60" placeholder="Tulis nama kamu">
-<div class="actions"><button id="startRecord">● Mulai rekam</button><button id="stopRecord" class="secondary" disabled>■ Selesai</button><button id="playRecord" class="secondary" disabled>▶ Dengarkan</button><button id="sendVoice" disabled>Kirim voice ♡</button></div><div class="status" id="voiceStatus" aria-live="polite">Durasi rekaman maksimal 90 detik.</div><audio id="voicePreview" controls hidden></audio><div class="divider"></div><h2 style="font-size:20px">Suara penuh doa ♡</h2><div id="voiceList"><div class="status">Memuat voice wishes...</div></div></section>
 <section class="card" id="wishesSection"><div class="cardHead"><div class="sticker">💌</div><h2>Sweet Words</h2></div><p class="desc">Kalau lebih nyaman menulis, tinggalkan pesan dan doa terbaikmu di sini.</p><label for="wishName">Nama kamu</label><input id="wishName" maxlength="60" placeholder="Tulis nama kamu"><label for="wishMessage">Ucapan dan doa</label><textarea id="wishMessage" rows="4" maxlength="600" placeholder="Semoga menjadi keluarga yang sakinah, mawaddah, warahmah..."></textarea><div class="actions"><button id="sendWish">Kirim ucapan ♡</button></div><div class="status" id="wishStatus" aria-live="polite"></div><div id="wishes"></div></section>
 <footer class="footer"><b>With love, Raihan & Erlinda ♡</b><br>Terima kasih telah mengisi hari kami dengan cerita indah.<br><span class="tag">made with love ✿</span></footer>
 </main>
 <script>
 const SUPABASE_URL="https://axldyyrmootugqviljob.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_QDtNOJseOA_IEVzGNx2YXw_XsAtmkBg";
-const PHOTO_BUCKET="wedding-photos",VOICE_BUCKET="wedding-voices";
+const PHOTO_BUCKET="wedding-photos";
 const $=id=>document.getElementById(id);
-let stream=null,facingMode="user",capturedBlob=null,recording=null,recorder=null,voiceBlob=null,voiceUrl=null,recordTimer=null,recordSeconds=0;
+let stream=null,facingMode="user",capturedBlob=null;
 async function api(path,options={}){const r=await fetch(`${SUPABASE_URL}/rest/v1/${path}`,{...options,headers:{apikey:SUPABASE_ANON_KEY,Authorization:`Bearer ${SUPABASE_ANON_KEY}`,...(options.headers||{})}});if(!r.ok)throw Error(await r.text()||`Supabase error ${r.status}`);return r.status===204?null:r.json()}
 function status(id,msg){$(id).textContent=msg}
 function guest(){return $("guestName").value.trim()}
@@ -53,11 +51,14 @@ function stopCamera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=
 async function switchCamera(){facingMode=facingMode==="user"?"environment":"user";await openCamera()}
 function takePhoto(){
  const v=$("cameraBox").querySelector("video");if(!v?.videoWidth){status("cameraStatus","Tunggu sampai kamera siap.");return}
- const c=$("canvas"),w=1000,h=Math.round(w*v.videoHeight/v.videoWidth);c.width=w;c.height=h+205;const x=c.getContext("2d");
- x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.save();x.beginPath();x.rect(18,18,w-36,h-18);x.clip();
- const scale=Math.max((w-36)/v.videoWidth,(h-18)/v.videoHeight),sw=v.videoWidth*scale,sh=v.videoHeight*scale;x.drawImage(v,(w-sw)/2+18,(h-sh)/2+18,sw,sh);x.restore();
- x.fillStyle="#79535e";x.textAlign="center";x.font="600 48px Georgia";x.fillText("Raihan & Erlinda ♡",w/2,h+83);x.fillStyle="#b38d97";x.font="20px Arial";x.letterSpacing="4px";x.fillText("A DAY TO REMEMBER",w/2,h+130);
- c.toBlob(b=>{if(!b){status("cameraStatus","Gagal membuat foto.");return}capturedBlob=b;const u=URL.createObjectURL(b);$("previewImg").src=u;$("polaroidStage").style.display="flex";$("takePhoto").hidden=true;$("retake").hidden=false;$("savePhoto").hidden=false;$("savePhoto").disabled=false;status("cameraStatus","Hasil Polaroid siap! Kalau suka, simpan ke galeri ♡")}, "image/jpeg",.86)
+ const c=$("canvas"),w=1000,h=Math.round(w*v.videoHeight/v.videoWidth),bottom=210,frame=$("frameStyle").value,effect=$("photoEffect").value;
+ const palettes={classic:{bg:"#ffffff",ink:"#79535e",sub:"#b38d97"},blush:{bg:"#f9e5e9",ink:"#8b5363",sub:"#b8798b"},film:{bg:"#29252a",ink:"#ffffff",sub:"#e7c5ce"},cream:{bg:"#f3ead8",ink:"#725b43",sub:"#a38a68"}};
+ const pal=palettes[frame]||palettes.classic;c.width=w;c.height=h+bottom;const x=c.getContext("2d");
+ x.fillStyle=pal.bg;x.fillRect(0,0,c.width,c.height);x.save();x.beginPath();x.rect(18,18,w-36,h-18);x.clip();
+ const filters={none:"none",warm:"sepia(.18) saturate(1.18) brightness(1.04)",vintage:"sepia(.42) contrast(.92) brightness(1.04)",mono:"grayscale(1) contrast(1.08)",soft:"saturate(.82) brightness(1.08) contrast(.92)"};
+ x.filter=filters[effect]||"none";const scale=Math.max((w-36)/v.videoWidth,(h-18)/v.videoHeight),sw=v.videoWidth*scale,sh=v.videoHeight*scale;x.drawImage(v,(w-sw)/2+18,(h-sh)/2+18,sw,sh);x.restore();x.filter="none";
+ x.fillStyle=pal.ink;x.textAlign="center";x.font="600 48px Georgia";x.fillText("Raihan & Erlinda ♡",w/2,h+83);x.fillStyle=pal.sub;x.font="20px Arial";x.letterSpacing="4px";x.fillText("A DAY TO REMEMBER",w/2,h+130);
+ c.toBlob(b=>{if(!b){status("cameraStatus","Gagal membuat foto.");return}capturedBlob=b;const u=URL.createObjectURL(b);$("previewImg").src=u;$("previewFrame").className="polaroid frame-"+frame;$("polaroidStage").style.display="flex";$("takePhoto").hidden=true;$("retake").hidden=false;$("savePhoto").hidden=false;$("savePhoto").disabled=false;status("cameraStatus","Hasil foto siap! Bingkai dan efek sudah diterapkan ♡")},"image/jpeg",.9)
 }
 async function savePhoto(){
  if(!guest()){status("cameraStatus","Isi nama kamu dulu ya.");$("guestName").focus();return}if(!capturedBlob)return;
@@ -68,75 +69,9 @@ async function savePhoto(){
  }catch(e){status("cameraStatus","Belum berhasil menyimpan: "+e.message);$("savePhoto").disabled=false}
 }
 async function loadGallery(){status("galleryStatus","Memuat galeri...");try{const rows=await api("photos?select=guest_name,photo_url,created_at&order=created_at.desc&limit=60"),g=$("gallery");g.replaceChildren();rows.forEach(p=>{const f=document.createElement("div");f.className="polaroid";const im=document.createElement("img");im.src=p.photo_url;im.alt="Kenangan dari "+(p.guest_name||"tamu");im.loading="lazy";const cap=document.createElement("div");cap.className="caption";cap.textContent=p.guest_name||"A sweet memory";const date=document.createElement("div");date.className="date";date.textContent="RAIHAN & ERLINDA ♡";f.append(im,cap,date);g.append(f)});status("galleryStatus",rows.length?`${rows.length} kenangan terbaru ditampilkan.`:"Belum ada foto. Jadilah yang pertama!")}catch(e){status("galleryStatus","Galeri belum dapat dimuat. Periksa pengaturan Supabase.")}}
-async function startRecord(){
- try{
-  if(!window.isSecureContext) throw Error("Safari memerlukan koneksi HTTPS untuk memakai mikrofon.");
-  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw Error("Akses mikrofon tidak tersedia. Buka website langsung di Safari, bukan dari browser dalam aplikasi.");
-  if(!window.MediaRecorder) throw Error("Versi Safari ini belum mendukung perekaman suara. Perbarui iOS/Safari.");
-  const audioStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
-  const candidates=["audio/mp4","audio/webm;codecs=opus","audio/webm","audio/ogg;codecs=opus"];
-  let chosen="";
-  for(const type of candidates){
-   try{if(MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(type)){chosen=type;break}}catch(_){}
-  }
-  try{recorder=chosen?new MediaRecorder(audioStream,{mimeType:chosen}):new MediaRecorder(audioStream)}
-  catch(firstError){
-   try{recorder=new MediaRecorder(audioStream)}catch(secondError){audioStream.getTracks().forEach(t=>t.stop());throw secondError}
-  }
-  recording=[];
-  recorder.ondataavailable=e=>{if(e.data && e.data.size>0)recording.push(e.data)};
-  recorder.onerror=e=>{audioStream.getTracks().forEach(t=>t.stop());status("voiceStatus","Perekaman terganggu: "+(e.error?.message||"coba mulai ulang."));};
-  recorder.onstop=()=>{
-   const actualType=recorder.mimeType || chosen || (recording[0]&&recording[0].type) || "audio/mp4";
-   voiceBlob=new Blob(recording,{type:actualType});
-   if(!voiceBlob.size){status("voiceStatus","Rekaman kosong. Coba rekam ulang dan tunggu sebentar sebelum menekan berhenti.");$("sendVoice").disabled=true}
-   else{
-    if(voiceUrl)URL.revokeObjectURL(voiceUrl);
-    voiceUrl=URL.createObjectURL(voiceBlob);
-    $("voicePreview").src=voiceUrl;$("voicePreview").hidden=false;$("playRecord").disabled=false;$("sendVoice").disabled=false;
-    status("voiceStatus","Rekaman siap didengarkan. Kalau sudah cocok, kirim ya ♡");
-   }
-   audioStream.getTracks().forEach(t=>t.stop());
-  };
-  recorder.start();
-  $("startRecord").disabled=true;$("stopRecord").disabled=false;$("playRecord").disabled=true;$("sendVoice").disabled=true;
-  recordSeconds=0;status("voiceStatus","● Sedang merekam... 00:00");
-  clearInterval(recordTimer);
-  recordTimer=setInterval(()=>{recordSeconds++;status("voiceStatus",`● Sedang merekam... ${String(Math.floor(recordSeconds/60)).padStart(2,"0")}:${String(recordSeconds%60).padStart(2,"0")}`);if(recordSeconds>=90)stopRecord()},1000);
- }catch(e){status("voiceStatus","Tidak bisa mulai merekam: "+(e.message||String(e))+" Pastikan izin mikrofon Safari aktif.")}
-}
-function stopRecord(){
- if(recorder&&recorder.state!=="inactive"){try{recorder.stop()}catch(e){status("voiceStatus","Gagal menghentikan rekaman: "+e.message)}}
- clearInterval(recordTimer);$("startRecord").disabled=false;$("stopRecord").disabled=true;
-}
-async function sendVoice(){
- const name=$("voiceName").value.trim();if(!name){status("voiceStatus","Isi nama kamu terlebih dahulu.");$("voiceName").focus();return}if(!voiceBlob||!voiceBlob.size){status("voiceStatus","Rekam suara terlebih dahulu.");return}
- $("sendVoice").disabled=true;status("voiceStatus","Mengirim voice wishes...");
- let stage="menyiapkan file";
- try{
-  const rawType=(voiceBlob.type||"audio/mp4").split(";")[0].toLowerCase();
-  const ext=rawType.includes("mp4")||rawType.includes("m4a")?"m4a":rawType.includes("ogg")?"ogg":rawType.includes("mpeg")?"mp3":"webm";
-  const contentType=rawType.startsWith("audio/")?rawType:(ext==="m4a"?"audio/mp4":"audio/webm");
-  const file=`${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
-  stage="upload audio ke Storage";
-  const up=await fetch(`${SUPABASE_URL}/storage/v1/object/${VOICE_BUCKET}/${encodeURIComponent(file)}`,{
-   method:"POST",headers:{apikey:SUPABASE_ANON_KEY,Authorization:`Bearer ${SUPABASE_ANON_KEY}`,"Content-Type":contentType,"x-upsert":"false"},body:voiceBlob
-  });
-  if(!up.ok)throw Error(`Upload Storage gagal (${up.status}): ${await up.text()}`);
-  const url=`${SUPABASE_URL}/storage/v1/object/public/${VOICE_BUCKET}/${file}`;
-  stage="menyimpan data voice ke database";
-  await api("voice_wishes",{method:"POST",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({guest_name:name,audio_url:url})});
-  voiceBlob=null;$("voicePreview").hidden=true;$("voicePreview").removeAttribute("src");if(voiceUrl)URL.revokeObjectURL(voiceUrl);voiceUrl=null;$("playRecord").disabled=true;
-  status("voiceStatus","Voice wish berhasil dikirim. Terima kasih sudah berbagi suara ♡");await loadVoices();
- }catch(e){
-  status("voiceStatus",`Gagal saat ${stage}: ${e.message||String(e)}. Rekaman masih tersedia, silakan coba lagi.`);
-  $("sendVoice").disabled=false;
- }
-}
-async function loadVoices(){try{const rows=await api("voice_wishes?select=guest_name,audio_url,created_at&order=created_at.desc&limit=40"),box=$("voiceList");box.replaceChildren();if(!rows.length){box.textContent="Belum ada rekaman. Jadilah yang pertama mengirim doa!";box.className="status";return}rows.forEach(r=>{const d=document.createElement("div");d.className="voiceItem";const n=document.createElement("strong");n.textContent="🎙 "+(r.guest_name||"Tamu");const a=document.createElement("audio");a.controls=true;a.preload="none";a.src=r.audio_url;d.append(n,a);box.append(d)})}catch(e){$("voiceList").textContent="Voice wishes belum tersedia. Jalankan SQL tambahan di Supabase terlebih dahulu."}}
 async function sendWish(){const name=$("wishName").value.trim(),message=$("wishMessage").value.trim();if(!name||!message){status("wishStatus","Isi nama dan ucapan terlebih dahulu.");return}$("sendWish").disabled=true;status("wishStatus","Mengirim ucapan...");try{await api("wishes",{method:"POST",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({guest_name:name,message})});$("wishMessage").value="";status("wishStatus","Ucapan berhasil dikirim. Terima kasih ♡");await loadWishes()}catch(e){status("wishStatus","Ucapan belum terkirim. Periksa pengaturan Supabase.")}finally{$("sendWish").disabled=false}}
 async function loadWishes(){try{const rows=await api("wishes?select=guest_name,message,created_at&order=created_at.desc&limit=40"),box=$("wishes");box.replaceChildren();rows.forEach(r=>{const d=document.createElement("div");d.className="wish";const n=document.createElement("strong");n.textContent="♡ "+r.guest_name;const p=document.createElement("p");p.textContent=r.message;d.append(n,p);box.append(d)})}catch(e){}}
-$("openCamera").onclick=openCamera;$("switchCamera").onclick=switchCamera;$("takePhoto").onclick=takePhoto;$("retake").onclick=openCamera;$("savePhoto").onclick=savePhoto;$("refreshGallery").onclick=loadGallery;$("startRecord").onclick=startRecord;$("stopRecord").onclick=stopRecord;$("playRecord").onclick=()=>$("voicePreview").play();$("sendVoice").onclick=sendVoice;$("sendWish").onclick=sendWish;
-$("guestName").addEventListener("input",()=>{$("wishName").value=$("guestName").value;$("voiceName").value=$("guestName").value});$("wishName").addEventListener("input",()=>{$("guestName").value=$("wishName").value;$("voiceName").value=$("wishName").value});$("voiceName").addEventListener("input",()=>{$("guestName").value=$("voiceName").value;$("wishName").value=$("voiceName").value});
-loadGallery();loadWishes();loadVoices();setInterval(loadGallery,30000);setInterval(loadWishes,35000);setInterval(loadVoices,35000);window.addEventListener("pagehide",()=>{stopCamera();if(recorder&&recorder.state!=="inactive")recorder.stop()});
+$("openCamera").onclick=openCamera;$("switchCamera").onclick=switchCamera;$("takePhoto").onclick=takePhoto;$("retake").onclick=openCamera;$("savePhoto").onclick=savePhoto;$("refreshGallery").onclick=loadGallery;$("sendWish").onclick=sendWish;
+$("guestName").addEventListener("input",()=>{$("wishName").value=$("guestName").value});$("wishName").addEventListener("input",()=>{$("guestName").value=$("wishName").value});
+loadGallery();loadWishes();setInterval(loadGallery,30000);setInterval(loadWishes,35000);window.addEventListener("pagehide",stopCamera);
 </script></body></html>
