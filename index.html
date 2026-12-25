@@ -1,276 +1,90 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f8eef0">
-  <title>Raihan & Erlinda — Wedding Camera</title>
-  <style>
-    :root{--pink:#b96f83;--deep:#754654;--soft:#f8eef0;--cream:#fffaf7;--ink:#49363b}
-    *{box-sizing:border-box}
-    body{margin:0;background:linear-gradient(160deg,#fffaf7,#f8eef0 55%,#f5e5e9);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
-    .wrap{max-width:760px;margin:auto;padding:24px 16px 56px}
-    header{text-align:center;padding:35px 12px 22px}
-    .eyebrow{letter-spacing:4px;text-transform:uppercase;font:11px Arial,sans-serif;color:var(--pink)}
-    h1{font-weight:400;font-size:clamp(38px,9vw,58px);margin:14px 0 8px;color:var(--deep)}
-    .amp{color:#c28b98;font-style:italic}
-    .sub{font:14px/1.7 Arial,sans-serif;color:#806a70;max-width:440px;margin:0 auto}
-    .rule{width:72px;height:1px;background:#d8aab5;margin:22px auto}
-    .card{background:rgba(255,255,255,.84);border:1px solid #eedde1;border-radius:20px;padding:22px;margin:16px 0;box-shadow:0 12px 35px rgba(111,66,79,.07)}
-    h2{font-size:25px;font-weight:400;color:var(--deep);margin:0 0 8px}
-    p{font:14px/1.65 Arial,sans-serif;color:#79656b}
-    label{display:block;font:12px Arial,sans-serif;color:#806a70;margin:15px 0 7px}
-    input,textarea{width:100%;padding:13px 14px;border:1px solid #e6cfd5;border-radius:11px;background:#fffdfc;font:14px Arial,sans-serif;color:var(--ink);outline:none}
-    input:focus,textarea:focus{border-color:var(--pink)}
-    button{border:0;border-radius:999px;padding:13px 20px;background:var(--pink);color:white;font:13px Arial,sans-serif;letter-spacing:.3px;cursor:pointer}
-    button.secondary{background:#f2e2e6;color:var(--deep);border:1px solid #e8cdd4}
-    button:disabled{opacity:.5;cursor:not-allowed}
-    .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
-    .cameraBox{background:#2d2427;border-radius:16px;overflow:hidden;min-height:220px;display:grid;place-items:center;margin-top:14px}
-    video,.preview{width:100%;max-height:440px;object-fit:cover;display:block}
-    .placeholder{color:#f8e9ed;font:13px Arial,sans-serif;padding:35px;text-align:center}
-    .status{font:12px/1.5 Arial,sans-serif;color:#8a6872;margin-top:10px;min-height:18px}
-    .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:15px}
-    .gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#f2e2e6}
-    .wish{padding:13px 0;border-bottom:1px solid #f0e2e5}
-    .wish:last-child{border:0}
-    .wish strong{font:13px Arial,sans-serif;color:var(--deep)}
-    .wish p{margin:5px 0 0;white-space:pre-wrap}
-    footer{text-align:center;font:12px Arial,sans-serif;color:#9a7e86;padding:22px}
-    .small{font-size:11px}
-    @media(min-width:600px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff3f5">
+<title>Raihan & Erlinda — Wedding Memories</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#e89aaa;--rose:#bd7184;--deep:#754653;--cream:#fffaf5;--ink:#60464d;--line:#f0dce1;--sage:#a9b9a0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:"DM Sans",sans-serif;background:radial-gradient(circle at 8% 8%,#fff 0 8%,transparent 30%),linear-gradient(145deg,#fffaf5,#fff0f3 55%,#f8e8eb);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#d99aa8 .7px,transparent .7px);background-size:17px 17px;z-index:-1}
+.wrap{max-width:780px;margin:auto;padding:18px 15px 55px}.hero{text-align:center;padding:42px 12px 27px;position:relative}.eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--rose);font-weight:700}.hero h1{font:500 clamp(39px,9vw,64px)/1.08 "Playfair Display",serif;color:var(--deep);margin:13px 0}.hero h1 em{color:var(--pink);font-weight:500}.hero p{max-width:440px;margin:0 auto;color:#8d7279;font-size:13px;line-height:1.8}.doodle{font:30px "Caveat";color:var(--rose);margin-top:8px}.flower{position:absolute;font-size:28px;opacity:.8}.f1{left:7%;top:20px}.f2{right:7%;bottom:20px}.nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 18px}.nav a{font-size:11px;color:var(--deep);text-decoration:none;background:#fff9;border:1px solid var(--line);padding:9px 13px;border-radius:99px}
+.card{background:#ffffffd9;border:1px solid #f0dce1;border-radius:25px;padding:22px;margin:15px 0;box-shadow:0 12px 32px #9c63700d;backdrop-filter:blur(8px)}.cardHead{display:flex;align-items:center;gap:11px;margin-bottom:6px}.sticker{width:39px;height:39px;border-radius:14px;background:#fff0f3;display:grid;place-items:center;font-size:20px}.card h2{font:500 25px "Playfair Display",serif;color:var(--deep);margin:0}.desc{font-size:12px;line-height:1.7;color:#967b82;margin:7px 0 16px}label{display:block;font-size:11px;font-weight:700;color:#8a6871;margin:14px 0 7px}input,textarea{width:100%;border:1px solid var(--line);border-radius:13px;padding:13px 14px;background:#fffdfc;color:var(--ink);font:13px "DM Sans";outline:none}input:focus,textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px #e89aaa20}button{border:0;border-radius:99px;padding:12px 17px;background:var(--rose);color:white;font:600 12px "DM Sans";cursor:pointer;transition:.18s}button:hover{transform:translateY(-1px);filter:brightness(1.03)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}.secondary{background:#fff0f3;color:var(--deep);border:1px solid #f0d5dc}.softgreen{background:#edf2e9;color:#53694d;border:1px solid #dce7d6}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.cameraBox{background:#33272b;border-radius:20px;overflow:hidden;min-height:230px;display:grid;place-items:center;margin-top:14px;position:relative}.cameraBox video{width:100%;max-height:460px;aspect-ratio:4/3;object-fit:cover;display:block}.placeholder{padding:38px 18px;text-align:center;color:#ffeef1;font-size:13px;line-height:1.8}.camTip{font-size:10px;color:#a88890;margin-top:10px}.status{font-size:11px;line-height:1.6;color:#97727c;margin-top:10px;min-height:17px}.polaroidStage{display:none;justify-content:center;padding:15px 0 3px}.polaroid{width:min(78%,330px);background:#fff;padding:10px 10px 17px;box-shadow:0 8px 24px #59323c25;transform:rotate(-1deg)}.polaroid img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;background:#f8edf0}.polaroid .caption{font:600 22px "Caveat";text-align:center;color:#79535e;padding-top:7px}.polaroid .date{font:9px "DM Sans";letter-spacing:1px;text-align:center;color:#b38d97;margin-top:1px}.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:15px}.gallery .polaroid{width:100%;padding:7px 7px 12px;transform:rotate(-1deg)}.gallery .polaroid:nth-child(even){transform:rotate(1.3deg)}.gallery .polaroid .caption{font-size:18px}.gallery .polaroid .date{font-size:8px}.wish{border-bottom:1px dashed #ecd8de;padding:13px 2px}.wish:last-child{border:0}.wish strong{font-size:12px;color:var(--deep)}.wish p{font-size:12px;line-height:1.7;margin:5px 0 0;white-space:pre-wrap}.voiceItem{background:#fff7f8;border:1px solid var(--line);padding:12px;border-radius:15px;margin:10px 0}.voiceItem strong{font-size:12px;color:var(--deep)}audio{width:100%;height:34px;margin-top:8px}.recordDot{display:inline-block;width:8px;height:8px;background:#d95e73;border-radius:50%;margin-right:6px}.recording{color:#c34e68;font-weight:700}.divider{height:1px;background:#f2e4e7;margin:18px 0}.footer{text-align:center;padding:25px 8px;color:#a18189;font-size:11px;line-height:1.8}.footer b{font:20px "Caveat";color:var(--rose)}.tag{display:inline-block;border-radius:99px;padding:6px 10px;background:#f9edf0;color:#a66b7a;font-size:10px;margin-top:8px}
+@media(min-width:620px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.card{padding:27px}.hero{padding-top:52px}}
+</style>
 </head>
-<body>
-<div class="wrap">
-  <header>
-    <div class="eyebrow">The Wedding of</div>
-    <h1>Raihan <span class="amp">&</span> Erlinda</h1>
-    <div class="rule"></div>
-    <p class="sub">Simpan momen bahagia hari ini bersama kami.<br>Ambil foto, bagikan senyum, dan tinggalkan ucapan terbaikmu.</p>
-  </header>
-
-  <section class="card">
-    <h2>Wedding Camera</h2>
-    <p>Gunakan kamera langsung dari halaman ini. Foto akan masuk ke galeri bersama dan bisa dilihat oleh para tamu.</p>
-    <label for="guestName">Nama kamu</label>
-    <input id="guestName" maxlength="60" placeholder="Tulis nama kamu">
-    <div class="cameraBox" id="cameraBox"><div class="placeholder" id="cameraPlaceholder">Kamera belum dibuka</div></div>
-    <div class="actions">
-      <button id="openCamera">Buka Kamera</button>
-      <button id="takePhoto" class="secondary" disabled>Jepret Foto</button>
-      <button id="retake" class="secondary" hidden>Foto Ulang</button>
-      <button id="savePhoto" disabled hidden>Simpan Foto</button>
-    </div>
-    <div class="status" id="cameraStatus" aria-live="polite"></div>
-    <canvas id="canvas" hidden></canvas>
-  </section>
-
-  <section class="card">
-    <h2>Galeri Kenangan</h2>
-    <p>Foto-foto yang dibagikan para tamu.</p>
-    <div class="gallery" id="gallery"></div>
-    <div class="status" id="galleryStatus">Memuat galeri...</div>
-    <div class="actions"><button class="secondary" id="refreshGallery">Muat ulang galeri</button></div>
-  </section>
-
-  <section class="card">
-    <h2>Kirim Ucapan</h2>
-    <p>Tinggalkan doa dan pesan baik untuk Raihan & Erlinda.</p>
-    <label for="wishName">Nama kamu</label>
-    <input id="wishName" maxlength="60" placeholder="Tulis nama kamu">
-    <label for="wishMessage">Ucapan dan doa</label>
-    <textarea id="wishMessage" rows="4" maxlength="600" placeholder="Tuliskan ucapan terbaikmu..."></textarea>
-    <div class="actions"><button id="sendWish">Kirim Ucapan</button></div>
-    <div class="status" id="wishStatus" aria-live="polite"></div>
-    <div id="wishes"></div>
-  </section>
-  <footer>With love, Raihan & Erlinda ♡<br><span class="small">Terima kasih telah menjadi bagian dari cerita kami.</span></footer>
-</div>
-
+<body><main class="wrap">
+<header class="hero"><span class="flower f1">✿</span><span class="flower f2">♡</span><div class="eyebrow">A little piece of forever</div><h1>Raihan <em>&</em> Erlinda</h1><p>Terima kasih sudah menjadi bagian dari hari bahagia kami.<br>Abadikan momen, tinggalkan cerita, dan kirimkan doa terbaikmu ♡</p><div class="doodle">our wedding memories ✧</div></header>
+<nav class="nav"><a href="#camera">📸 Photo booth</a><a href="#gallerySection">♡ Galeri</a><a href="#voice">🎙 Voice wishes</a><a href="#wishesSection">💌 Ucapan</a></nav>
+<section class="card" id="camera"><div class="cardHead"><div class="sticker">📸</div><h2>Mini Photo Booth</h2></div><p class="desc">Pilih kamera, bergaya paling manis, lalu cetak kenanganmu dalam bingkai Polaroid!</p>
+<label for="guestName">Nama kamu</label><input id="guestName" maxlength="60" placeholder="Contoh: Dinda & keluarga">
+<div class="cameraBox" id="cameraBox"><div class="placeholder" id="cameraPlaceholder">♡<br>Kamera siap menangkap senyummu<br><small>Tekan tombol “Buka kamera” untuk mulai</small></div></div>
+<div class="actions"><button id="openCamera">♡ Buka kamera</button><button id="switchCamera" class="secondary" disabled>↻ Ganti kamera</button><button id="takePhoto" class="secondary" disabled>✧ Jepret!</button><button id="retake" class="secondary" hidden>Foto ulang</button><button id="savePhoto" disabled hidden>Simpan Polaroid ♡</button></div>
+<div class="camTip">Tips: izinkan akses kamera di browser. Kamera depan aktif sebagai pilihan awal.</div><div class="status" id="cameraStatus" aria-live="polite"></div>
+<div class="polaroidStage" id="polaroidStage"><div class="polaroid"><img id="previewImg" alt="Pratinjau Polaroid"><div class="caption">Raihan & Erlinda ♡</div><div class="date">A DAY TO REMEMBER</div></div></div><canvas id="canvas" hidden></canvas></section>
+<section class="card" id="gallerySection"><div class="cardHead"><div class="sticker">🖼️</div><h2>Little Memories</h2></div><p class="desc">Potongan momen manis yang dibagikan para tamu.</p><div class="gallery" id="gallery"></div><div class="status" id="galleryStatus">Memuat galeri...</div><div class="actions"><button class="secondary" id="refreshGallery">Muat ulang galeri</button></div></section>
+<section class="card" id="voice"><div class="cardHead"><div class="sticker">🎙️</div><h2>Voice Wishes</h2></div><p class="desc">Kirim ucapan lewat suara. Ceritakan doa dan harapanmu untuk kami—suara kalian akan jadi kenangan yang bisa diputar kembali.</p>
+<label for="voiceName">Nama kamu</label><input id="voiceName" maxlength="60" placeholder="Tulis nama kamu">
+<div class="actions"><button id="startRecord">● Mulai rekam</button><button id="stopRecord" class="secondary" disabled>■ Selesai</button><button id="playRecord" class="secondary" disabled>▶ Dengarkan</button><button id="sendVoice" disabled>Kirim voice ♡</button></div><div class="status" id="voiceStatus" aria-live="polite">Durasi rekaman maksimal 90 detik.</div><audio id="voicePreview" controls hidden></audio><div class="divider"></div><h2 style="font-size:20px">Suara penuh doa ♡</h2><div id="voiceList"><div class="status">Memuat voice wishes...</div></div></section>
+<section class="card" id="wishesSection"><div class="cardHead"><div class="sticker">💌</div><h2>Sweet Words</h2></div><p class="desc">Kalau lebih nyaman menulis, tinggalkan pesan dan doa terbaikmu di sini.</p><label for="wishName">Nama kamu</label><input id="wishName" maxlength="60" placeholder="Tulis nama kamu"><label for="wishMessage">Ucapan dan doa</label><textarea id="wishMessage" rows="4" maxlength="600" placeholder="Semoga menjadi keluarga yang sakinah, mawaddah, warahmah..."></textarea><div class="actions"><button id="sendWish">Kirim ucapan ♡</button></div><div class="status" id="wishStatus" aria-live="polite"></div><div id="wishes"></div></section>
+<footer class="footer"><b>With love, Raihan & Erlinda ♡</b><br>Terima kasih telah mengisi hari kami dengan cerita indah.<br><span class="tag">made with love ✿</span></footer>
+</main>
 <script>
-  // Konfigurasi project Supabase Raihan & Erlinda
-  const SUPABASE_URL = "https://axldyyrmootugqviljob.supabase.co";
-  const SUPABASE_ANON_KEY = "sb_publishable_QDtNOJseOA_IEVzGNx2YXw_XsAtmkBg";
-  const BUCKET = "wedding-photos";
-
-  const $ = (id) => document.getElementById(id);
-  let stream = null;
-  let capturedBlob = null;
-  let showingPreview = false;
-
-  async function api(path, options={}) {
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
-      ...options,
-      headers: {
-        apikey: SUPABASE_ANON_KEY,
-        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-        ...(options.headers || {})
-      }
-    });
-    if (!response.ok) {
-      const message = await response.text();
-      throw new Error(message || `Supabase error ${response.status}`);
-    }
-    return response.status === 204 ? null : response.json();
-  }
-
-  function guest() { return $("guestName").value.trim(); }
-  function setCameraStatus(message) { $("cameraStatus").textContent = message; }
-
-  async function openCamera() {
-    try {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        throw new Error("Browser tidak mendukung kamera. Buka tautan website melalui Safari/Chrome dengan HTTPS.");
-      }
-      if (stream) stream.getTracks().forEach(track => track.stop());
-      try {
-        stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1600},height:{ideal:1200}},audio:false});
-      } catch (e) {
-        stream = await navigator.mediaDevices.getUserMedia({video:true,audio:false});
-      }
-      const video = document.createElement("video");
-      video.autoplay = true; video.playsInline = true; video.muted = true;
-      video.srcObject = stream;
-      $("cameraBox").replaceChildren(video);
-      $("takePhoto").disabled = false;
-      $("takePhoto").hidden = false;
-      $("retake").hidden = true;
-      $("savePhoto").hidden = true;
-      showingPreview = false;
-      capturedBlob = null;
-      setCameraStatus("Kamera aktif. Arahkan kamera, lalu tekan Jepret Foto.");
-    } catch (error) {
-      setCameraStatus("Kamera belum bisa dibuka: " + (error.message || "Izinkan akses kamera pada browser."));
-    }
-  }
-
-  function takePhoto() {
-    const video = $("cameraBox").querySelector("video");
-    if (!video || !video.videoWidth) { setCameraStatus("Tunggu sampai kamera siap."); return; }
-    const canvas = $("canvas");
-    const maxWidth = 1600;
-    const scale = Math.min(1, maxWidth / video.videoWidth);
-    canvas.width = Math.round(video.videoWidth * scale);
-    canvas.height = Math.round(video.videoHeight * scale);
-    const ctx = canvas.getContext("2d");
-    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-    canvas.toBlob(blob => {
-      if (!blob) { setCameraStatus("Gagal mengambil foto. Coba lagi."); return; }
-      capturedBlob = blob;
-      const url = URL.createObjectURL(blob);
-      const img = document.createElement("img");
-      img.src = url; img.className = "preview"; img.alt = "Pratinjau foto";
-      $("cameraBox").replaceChildren(img);
-      $("takePhoto").hidden = true;
-      $("retake").hidden = false;
-      $("savePhoto").hidden = false;
-      $("savePhoto").disabled = false;
-      showingPreview = true;
-      setCameraStatus("Periksa hasil foto. Pilih Foto Ulang atau Simpan Foto.");
-    }, "image/jpeg", 0.76);
-  }
-
-  async function savePhoto() {
-    const name = guest();
-    if (!name) { setCameraStatus("Isi nama kamu terlebih dahulu."); $("guestName").focus(); return; }
-    if (!capturedBlob) { setCameraStatus("Ambil foto terlebih dahulu."); return; }
-    $("savePhoto").disabled = true;
-    setCameraStatus("Menyimpan foto...");
-    try {
-      const fileName = `${Date.now()}-${Math.random().toString(36).slice(2,8)}.jpg`;
-      const upload = await fetch(`${SUPABASE_URL}/storage/v1/object/${BUCKET}/${fileName}`, {
-        method:"POST",
-        headers:{
-          apikey:SUPABASE_ANON_KEY,
-          Authorization:`Bearer ${SUPABASE_ANON_KEY}`,
-          "Content-Type":"image/jpeg",
-          "x-upsert":"false"
-        },
-        body:capturedBlob
-      });
-      if (!upload.ok) throw new Error(await upload.text());
-      const photoUrl = `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${fileName}`;
-      await api("photos", {
-        method:"POST",
-        headers:{"Content-Type":"application/json",Prefer:"return=minimal"},
-        body:JSON.stringify({guest_name:name,photo_url:photoUrl})
-      });
-      setCameraStatus("Foto berhasil disimpan. Terima kasih!");
-      capturedBlob = null;
-      if (stream) { stream.getTracks().forEach(track => track.stop()); stream = null; }
-      $("cameraBox").innerHTML = '<div class="placeholder">Foto sudah masuk ke galeri. Terima kasih!</div>';
-      $("takePhoto").hidden = true; $("retake").hidden = true; $("savePhoto").hidden = true;
-      await loadGallery();
-    } catch (error) {
-      setCameraStatus("Belum berhasil menyimpan: " + error.message);
-      $("savePhoto").disabled = false;
-    }
-  }
-
-  async function loadGallery() {
-    $("galleryStatus").textContent = "Memuat galeri...";
-    try {
-      const photos = await api("photos?select=guest_name,photo_url,created_at&order=created_at.desc&limit=60");
-      const gallery = $("gallery");
-      gallery.replaceChildren();
-      photos.forEach(photo => {
-        const img = document.createElement("img");
-        img.src = photo.photo_url; img.alt = `Foto dari ${photo.guest_name || "tamu"}`;
-        img.loading = "lazy";
-        gallery.appendChild(img);
-      });
-      $("galleryStatus").textContent = photos.length ? `${photos.length} foto terbaru ditampilkan.` : "Belum ada foto. Jadilah yang pertama!";
-    } catch (error) {
-      $("galleryStatus").textContent = "Galeri belum dapat dimuat. Periksa koneksi dan pengaturan Supabase.";
-    }
-  }
-
-  async function loadWishes() {
-    try {
-      const wishes = await api("wishes?select=guest_name,message,created_at&order=created_at.desc&limit=40");
-      const box = $("wishes"); box.replaceChildren();
-      wishes.forEach(item => {
-        const div = document.createElement("div"); div.className = "wish";
-        const strong = document.createElement("strong"); strong.textContent = item.guest_name;
-        const p = document.createElement("p"); p.textContent = item.message;
-        div.append(strong,p); box.appendChild(div);
-      });
-    } catch (error) { /* keep the form usable if wishes cannot be loaded */ }
-  }
-
-  async function sendWish() {
-    const name = $("wishName").value.trim();
-    const message = $("wishMessage").value.trim();
-    if (!name || !message) { $("wishStatus").textContent = "Isi nama dan ucapan terlebih dahulu."; return; }
-    $("sendWish").disabled = true; $("wishStatus").textContent = "Mengirim ucapan...";
-    try {
-      await api("wishes", {
-        method:"POST",
-        headers:{"Content-Type":"application/json",Prefer:"return=minimal"},
-        body:JSON.stringify({guest_name:name,message})
-      });
-      $("wishMessage").value = "";
-      $("wishStatus").textContent = "Ucapan berhasil dikirim. Terima kasih!";
-      await loadWishes();
-    } catch (error) {
-      $("wishStatus").textContent = "Ucapan belum terkirim. Periksa pengaturan Supabase.";
-    } finally { $("sendWish").disabled = false; }
-  }
-
-  $("openCamera").addEventListener("click", openCamera);
-  $("takePhoto").addEventListener("click", takePhoto);
-  $("retake").addEventListener("click", openCamera);
-  $("savePhoto").addEventListener("click", savePhoto);
-  $("refreshGallery").addEventListener("click", loadGallery);
-  $("sendWish").addEventListener("click", sendWish);
-  $("guestName").addEventListener("input", () => $("wishName").value = $("guestName").value);
-  $("wishName").addEventListener("input", () => $("guestName").value = $("wishName").value);
-
-  loadGallery(); loadWishes();
-  setInterval(loadGallery, 25000);
-  setInterval(loadWishes, 30000);
-  window.addEventListener("pagehide", () => { if (stream) stream.getTracks().forEach(track => track.stop()); });
-</script>
-</body>
-</html>
+const SUPABASE_URL="https://axldyyrmootugqviljob.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_QDtNOJseOA_IEVzGNx2YXw_XsAtmkBg";
+const PHOTO_BUCKET="wedding-photos",VOICE_BUCKET="wedding-voices";
+const $=id=>document.getElementById(id);
+let stream=null,facingMode="user",capturedBlob=null,recording=null,recorder=null,voiceBlob=null,voiceUrl=null,recordTimer=null,recordSeconds=0;
+async function api(path,options={}){const r=await fetch(`${SUPABASE_URL}/rest/v1/${path}`,{...options,headers:{apikey:SUPABASE_ANON_KEY,Authorization:`Bearer ${SUPABASE_ANON_KEY}`,...(options.headers||{})}});if(!r.ok)throw Error(await r.text()||`Supabase error ${r.status}`);return r.status===204?null:r.json()}
+function status(id,msg){$(id).textContent=msg}
+function guest(){return $("guestName").value.trim()}
+async function openCamera(){
+ try{stopCamera();if(!navigator.mediaDevices?.getUserMedia)throw Error("Browser tidak mendukung kamera. Buka website melalui HTTPS.");
+ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facingMode},width:{ideal:1600},height:{ideal:1200}},audio:false});
+ const v=document.createElement("video");v.autoplay=true;v.playsInline=true;v.muted=true;v.srcObject=stream;$("cameraBox").replaceChildren(v);
+ $("takePhoto").disabled=false;$("switchCamera").disabled=false;$("takePhoto").hidden=false;$("retake").hidden=true;$("savePhoto").hidden=true;$("polaroidStage").style.display="none";capturedBlob=null;
+ status("cameraStatus",facingMode==="user"?"Kamera depan aktif. Senyum dulu!":"Kamera belakang aktif. Arahkan ke teman-teman!");
+ }catch(e){status("cameraStatus","Kamera belum bisa dibuka: "+e.message+" Pastikan izin kamera diberikan.");}
+}
+function stopCamera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+async function switchCamera(){facingMode=facingMode==="user"?"environment":"user";await openCamera()}
+function takePhoto(){
+ const v=$("cameraBox").querySelector("video");if(!v?.videoWidth){status("cameraStatus","Tunggu sampai kamera siap.");return}
+ const c=$("canvas"),w=1000,h=Math.round(w*v.videoHeight/v.videoWidth);c.width=w;c.height=h+205;const x=c.getContext("2d");
+ x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.save();x.beginPath();x.rect(18,18,w-36,h-18);x.clip();
+ const scale=Math.max((w-36)/v.videoWidth,(h-18)/v.videoHeight),sw=v.videoWidth*scale,sh=v.videoHeight*scale;x.drawImage(v,(w-sw)/2+18,(h-sh)/2+18,sw,sh);x.restore();
+ x.fillStyle="#79535e";x.textAlign="center";x.font="600 48px Georgia";x.fillText("Raihan & Erlinda ♡",w/2,h+83);x.fillStyle="#b38d97";x.font="20px Arial";x.letterSpacing="4px";x.fillText("A DAY TO REMEMBER",w/2,h+130);
+ c.toBlob(b=>{if(!b){status("cameraStatus","Gagal membuat foto.");return}capturedBlob=b;const u=URL.createObjectURL(b);$("previewImg").src=u;$("polaroidStage").style.display="flex";$("takePhoto").hidden=true;$("retake").hidden=false;$("savePhoto").hidden=false;$("savePhoto").disabled=false;status("cameraStatus","Hasil Polaroid siap! Kalau suka, simpan ke galeri ♡")}, "image/jpeg",.86)
+}
+async function savePhoto(){
+ if(!guest()){status("cameraStatus","Isi nama kamu dulu ya.");$("guestName").focus();return}if(!capturedBlob)return;
+ $("savePhoto").disabled=true;status("cameraStatus","Sedang menyimpan kenangan...");
+ try{const file=`${Date.now()}-${Math.random().toString(36).slice(2,8)}.jpg`,up=await fetch(`${SUPABASE_URL}/storage/v1/object/${PHOTO_BUCKET}/${file}`,{method:"POST",headers:{apikey:SUPABASE_ANON_KEY,Authorization:`Bearer ${SUPABASE_ANON_KEY}`,"Content-Type":"image/jpeg","x-upsert":"false"},body:capturedBlob});if(!up.ok)throw Error(await up.text());
+ const url=`${SUPABASE_URL}/storage/v1/object/public/${PHOTO_BUCKET}/${file}`;await api("photos",{method:"POST",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({guest_name:guest(),photo_url:url})});
+ status("cameraStatus","Yeay! Polaroid kamu sudah masuk ke galeri ♡");capturedBlob=null;stopCamera();$("cameraBox").innerHTML='<div class="placeholder">Momen manismu sudah tersimpan ♡<br>Terima kasih!</div>';$("takePhoto").hidden=true;$("retake").hidden=true;$("savePhoto").hidden=true;$("polaroidStage").style.display="none";await loadGallery()
+ }catch(e){status("cameraStatus","Belum berhasil menyimpan: "+e.message);$("savePhoto").disabled=false}
+}
+async function loadGallery(){status("galleryStatus","Memuat galeri...");try{const rows=await api("photos?select=guest_name,photo_url,created_at&order=created_at.desc&limit=60"),g=$("gallery");g.replaceChildren();rows.forEach(p=>{const f=document.createElement("div");f.className="polaroid";const im=document.createElement("img");im.src=p.photo_url;im.alt="Kenangan dari "+(p.guest_name||"tamu");im.loading="lazy";const cap=document.createElement("div");cap.className="caption";cap.textContent=p.guest_name||"A sweet memory";const date=document.createElement("div");date.className="date";date.textContent="RAIHAN & ERLINDA ♡";f.append(im,cap,date);g.append(f)});status("galleryStatus",rows.length?`${rows.length} kenangan terbaru ditampilkan.`:"Belum ada foto. Jadilah yang pertama!")}catch(e){status("galleryStatus","Galeri belum dapat dimuat. Periksa pengaturan Supabase.")}}
+async function startRecord(){
+ try{if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error("Browser belum mendukung perekaman suara.");const s=await navigator.mediaDevices.getUserMedia({audio:true});const types=["audio/webm;codecs=opus","audio/webm","audio/ogg;codecs=opus","audio/mp4"];const mime=types.find(t=>MediaRecorder.isTypeSupported(t));recorder=new MediaRecorder(s,mime?{mimeType:mime}:undefined);recording=[];recorder.ondataavailable=e=>{if(e.data.size)recording.push(e.data)};recorder.onstop=()=>{voiceBlob=new Blob(recording,{type:recorder.mimeType||"audio/webm"});if(voiceUrl)URL.revokeObjectURL(voiceUrl);voiceUrl=URL.createObjectURL(voiceBlob);$("voicePreview").src=voiceUrl;$("voicePreview").hidden=false;$("playRecord").disabled=false;$("sendVoice").disabled=false;s.getTracks().forEach(t=>t.stop());status("voiceStatus","Rekaman siap didengarkan. Kalau sudah cocok, kirim ya ♡")};recorder.start();$("startRecord").disabled=true;$("stopRecord").disabled=false;$("playRecord").disabled=true;$("sendVoice").disabled=true;recordSeconds=0;status("voiceStatus","● Sedang merekam... 00:00");recordTimer=setInterval(()=>{recordSeconds++;status("voiceStatus",`● Sedang merekam... ${String(Math.floor(recordSeconds/60)).padStart(2,"0")}:${String(recordSeconds%60).padStart(2,"0")}`);if(recordSeconds>=90)stopRecord()},1000)
+ }catch(e){status("voiceStatus","Tidak bisa mulai merekam: "+e.message+" Pastikan izin mikrofon diberikan.")}
+}
+function stopRecord(){if(recorder&&recorder.state!=="inactive")recorder.stop();clearInterval(recordTimer);$("startRecord").disabled=false;$("stopRecord").disabled=true}
+async function sendVoice(){
+ const name=$("voiceName").value.trim();if(!name){status("voiceStatus","Isi nama kamu terlebih dahulu.");$("voiceName").focus();return}if(!voiceBlob)return;
+ $("sendVoice").disabled=true;status("voiceStatus","Mengirim voice wishes...");
+ try{const ext=voiceBlob.type.includes("ogg")?"ogg":voiceBlob.type.includes("mp4")?"m4a":"webm",file=`${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`,up=await fetch(`${SUPABASE_URL}/storage/v1/object/${VOICE_BUCKET}/${file}`,{method:"POST",headers:{apikey:SUPABASE_ANON_KEY,Authorization:`Bearer ${SUPABASE_ANON_KEY}`,"Content-Type":(voiceBlob.type||"audio/webm").split(";")[0],"x-upsert":"false"},body:voiceBlob});if(!up.ok)throw Error(await up.text());
+ const url=`${SUPABASE_URL}/storage/v1/object/public/${VOICE_BUCKET}/${file}`;await api("voice_wishes",{method:"POST",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({guest_name:name,audio_url:url})});
+ voiceBlob=null;$("voicePreview").hidden=true;$("voicePreview").src="";if(voiceUrl)URL.revokeObjectURL(voiceUrl);voiceUrl=null;$("playRecord").disabled=true;status("voiceStatus","Voice wish berhasil dikirim. Terima kasih sudah berbagi suara ♡");await loadVoices()
+ }catch(e){status("voiceStatus","Voice belum berhasil dikirim: "+e.message+" Pastikan SQL tambahan sudah dijalankan.");$("sendVoice").disabled=false}
+}
+async function loadVoices(){try{const rows=await api("voice_wishes?select=guest_name,audio_url,created_at&order=created_at.desc&limit=40"),box=$("voiceList");box.replaceChildren();if(!rows.length){box.textContent="Belum ada rekaman. Jadilah yang pertama mengirim doa!";box.className="status";return}rows.forEach(r=>{const d=document.createElement("div");d.className="voiceItem";const n=document.createElement("strong");n.textContent="🎙 "+(r.guest_name||"Tamu");const a=document.createElement("audio");a.controls=true;a.preload="none";a.src=r.audio_url;d.append(n,a);box.append(d)})}catch(e){$("voiceList").textContent="Voice wishes belum tersedia. Jalankan SQL tambahan di Supabase terlebih dahulu."}}
+async function sendWish(){const name=$("wishName").value.trim(),message=$("wishMessage").value.trim();if(!name||!message){status("wishStatus","Isi nama dan ucapan terlebih dahulu.");return}$("sendWish").disabled=true;status("wishStatus","Mengirim ucapan...");try{await api("wishes",{method:"POST",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({guest_name:name,message})});$("wishMessage").value="";status("wishStatus","Ucapan berhasil dikirim. Terima kasih ♡");await loadWishes()}catch(e){status("wishStatus","Ucapan belum terkirim. Periksa pengaturan Supabase.")}finally{$("sendWish").disabled=false}}
+async function loadWishes(){try{const rows=await api("wishes?select=guest_name,message,created_at&order=created_at.desc&limit=40"),box=$("wishes");box.replaceChildren();rows.forEach(r=>{const d=document.createElement("div");d.className="wish";const n=document.createElement("strong");n.textContent="♡ "+r.guest_name;const p=document.createElement("p");p.textContent=r.message;d.append(n,p);box.append(d)})}catch(e){}}
+$("openCamera").onclick=openCamera;$("switchCamera").onclick=switchCamera;$("takePhoto").onclick=takePhoto;$("retake").onclick=openCamera;$("savePhoto").onclick=savePhoto;$("refreshGallery").onclick=loadGallery;$("startRecord").onclick=startRecord;$("stopRecord").onclick=stopRecord;$("playRecord").onclick=()=>$("voicePreview").play();$("sendVoice").onclick=sendVoice;$("sendWish").onclick=sendWish;
+$("guestName").addEventListener("input",()=>{$("wishName").value=$("guestName").value;$("voiceName").value=$("guestName").value});$("wishName").addEventListener("input",()=>{$("guestName").value=$("wishName").value;$("voiceName").value=$("wishName").value});$("voiceName").addEventListener("input",()=>{$("guestName").value=$("voiceName").value;$("wishName").value=$("voiceName").value});
+loadGallery();loadWishes();loadVoices();setInterval(loadGallery,30000);setInterval(loadWishes,35000);setInterval(loadVoices,35000);window.addEventListener("pagehide",()=>{stopCamera();if(recorder&&recorder.state!=="inactive")recorder.stop()});
+</script></body></html>
