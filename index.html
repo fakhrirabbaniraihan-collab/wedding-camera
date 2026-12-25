@@ -104,7 +104,7 @@ function guest(){return $("guestName").value.trim()}
 async function openCamera(){
  try{stopCamera();if(!navigator.mediaDevices?.getUserMedia)throw Error("Browser tidak mendukung kamera. Buka website melalui HTTPS.");
  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facingMode},width:{ideal:1600},height:{ideal:1200}},audio:false});
- const v=document.createElement("video");v.autoplay=true;v.playsInline=true;v.muted=true;v.srcObject=stream;$("cameraBox").replaceChildren(v);applyLiveEffect();
+ const v=document.createElement("video");v.autoplay=true;v.playsInline=true;v.muted=true;v.srcObject=stream;v.style.transform=facingMode==="user"?"scaleX(-1)":"none";$("cameraBox").replaceChildren(v);applyLiveEffect();
  $("takePhoto").disabled=false;$("switchCamera").disabled=false;$("takePhoto").hidden=false;$("retake").hidden=true;$("savePhoto").hidden=true;$("saveDevice").hidden=true;$("polaroidStage").style.display="none";capturedBlob=null;
  status("cameraStatus",facingMode==="user"?"Kamera depan aktif. Senyum dulu!":"Kamera belakang aktif. Arahkan ke teman-teman!");
  }catch(e){status("cameraStatus","Kamera belum bisa dibuka: "+e.message+" Pastikan izin kamera diberikan.");}
@@ -139,7 +139,7 @@ function applyPixelEffect(ctx,w,h,effect){
  }
  ctx.putImageData(image,0,0);
 }
-function snapCurrentFrame(){const v=$("cameraBox").querySelector("video");if(!v?.videoWidth)throw Error("Kamera belum siap.");const w=1000,h=Math.round(w*v.videoHeight/v.videoWidth),c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d"),effect=$("photoEffect").value;const scale=Math.max(w/v.videoWidth,h/v.videoHeight),sw=v.videoWidth*scale,sh=v.videoHeight*scale;x.drawImage(v,(w-sw)/2,(h-sh)/2,sw,sh);applyPixelEffect(x,w,h,effect);return c}
+function snapCurrentFrame(){const v=$("cameraBox").querySelector("video");if(!v?.videoWidth)throw Error("Kamera belum siap.");const w=1000,h=Math.round(w*v.videoHeight/v.videoWidth),c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d"),effect=$("photoEffect").value;const scale=Math.max(w/v.videoWidth,h/v.videoHeight),sw=v.videoWidth*scale,sh=v.videoHeight*scale;if(facingMode==="user"){x.save();x.translate(w,0);x.scale(-1,1);x.drawImage(v,(w-sw)/2,(h-sh)/2,sw,sh);x.restore()}else{x.drawImage(v,(w-sw)/2,(h-sh)/2,sw,sh)}applyPixelEffect(x,w,h,effect);return c}
 async function takePhoto(){
  const v=$("cameraBox").querySelector("video");if(!v?.videoWidth){status("cameraStatus","Tunggu sampai kamera siap.");return}
  const frame=$("frameStyle").value,palettes={classic:{bg:"#ffffff",ink:"#79535e",sub:"#b38d97"},blush:{bg:"#f9e5e9",ink:"#8b5363",sub:"#b8798b"},film:{bg:"#29252a",ink:"#ffffff",sub:"#e7c5ce"},cream:{bg:"#f3ead8",ink:"#725b43",sub:"#a38a68"}},pal=palettes[frame]||palettes.classic;
