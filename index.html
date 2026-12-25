@@ -69,17 +69,69 @@ async function savePhoto(){
 }
 async function loadGallery(){status("galleryStatus","Memuat galeri...");try{const rows=await api("photos?select=guest_name,photo_url,created_at&order=created_at.desc&limit=60"),g=$("gallery");g.replaceChildren();rows.forEach(p=>{const f=document.createElement("div");f.className="polaroid";const im=document.createElement("img");im.src=p.photo_url;im.alt="Kenangan dari "+(p.guest_name||"tamu");im.loading="lazy";const cap=document.createElement("div");cap.className="caption";cap.textContent=p.guest_name||"A sweet memory";const date=document.createElement("div");date.className="date";date.textContent="RAIHAN & ERLINDA ♡";f.append(im,cap,date);g.append(f)});status("galleryStatus",rows.length?`${rows.length} kenangan terbaru ditampilkan.`:"Belum ada foto. Jadilah yang pertama!")}catch(e){status("galleryStatus","Galeri belum dapat dimuat. Periksa pengaturan Supabase.")}}
 async function startRecord(){
- try{if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error("Browser belum mendukung perekaman suara.");const s=await navigator.mediaDevices.getUserMedia({audio:true});const types=["audio/webm;codecs=opus","audio/webm","audio/ogg;codecs=opus","audio/mp4"];const mime=types.find(t=>MediaRecorder.isTypeSupported(t));recorder=new MediaRecorder(s,mime?{mimeType:mime}:undefined);recording=[];recorder.ondataavailable=e=>{if(e.data.size)recording.push(e.data)};recorder.onstop=()=>{voiceBlob=new Blob(recording,{type:recorder.mimeType||"audio/webm"});if(voiceUrl)URL.revokeObjectURL(voiceUrl);voiceUrl=URL.createObjectURL(voiceBlob);$("voicePreview").src=voiceUrl;$("voicePreview").hidden=false;$("playRecord").disabled=false;$("sendVoice").disabled=false;s.getTracks().forEach(t=>t.stop());status("voiceStatus","Rekaman siap didengarkan. Kalau sudah cocok, kirim ya ♡")};recorder.start();$("startRecord").disabled=true;$("stopRecord").disabled=false;$("playRecord").disabled=true;$("sendVoice").disabled=true;recordSeconds=0;status("voiceStatus","● Sedang merekam... 00:00");recordTimer=setInterval(()=>{recordSeconds++;status("voiceStatus",`● Sedang merekam... ${String(Math.floor(recordSeconds/60)).padStart(2,"0")}:${String(recordSeconds%60).padStart(2,"0")}`);if(recordSeconds>=90)stopRecord()},1000)
- }catch(e){status("voiceStatus","Tidak bisa mulai merekam: "+e.message+" Pastikan izin mikrofon diberikan.")}
+ try{
+  if(!window.isSecureContext) throw Error("Safari memerlukan koneksi HTTPS untuk memakai mikrofon.");
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw Error("Akses mikrofon tidak tersedia. Buka website langsung di Safari, bukan dari browser dalam aplikasi.");
+  if(!window.MediaRecorder) throw Error("Versi Safari ini belum mendukung perekaman suara. Perbarui iOS/Safari.");
+  const audioStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+  const candidates=["audio/mp4","audio/webm;codecs=opus","audio/webm","audio/ogg;codecs=opus"];
+  let chosen="";
+  for(const type of candidates){
+   try{if(MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(type)){chosen=type;break}}catch(_){}
+  }
+  try{recorder=chosen?new MediaRecorder(audioStream,{mimeType:chosen}):new MediaRecorder(audioStream)}
+  catch(firstError){
+   try{recorder=new MediaRecorder(audioStream)}catch(secondError){audioStream.getTracks().forEach(t=>t.stop());throw secondError}
+  }
+  recording=[];
+  recorder.ondataavailable=e=>{if(e.data && e.data.size>0)recording.push(e.data)};
+  recorder.onerror=e=>{audioStream.getTracks().forEach(t=>t.stop());status("voiceStatus","Perekaman terganggu: "+(e.error?.message||"coba mulai ulang."));};
+  recorder.onstop=()=>{
+   const actualType=recorder.mimeType || chosen || (recording[0]&&recording[0].type) || "audio/mp4";
+   voiceBlob=new Blob(recording,{type:actualType});
+   if(!voiceBlob.size){status("voiceStatus","Rekaman kosong. Coba rekam ulang dan tunggu sebentar sebelum menekan berhenti.");$("sendVoice").disabled=true}
+   else{
+    if(voiceUrl)URL.revokeObjectURL(voiceUrl);
+    voiceUrl=URL.createObjectURL(voiceBlob);
+    $("voicePreview").src=voiceUrl;$("voicePreview").hidden=false;$("playRecord").disabled=false;$("sendVoice").disabled=false;
+    status("voiceStatus","Rekaman siap didengarkan. Kalau sudah cocok, kirim ya ♡");
+   }
+   audioStream.getTracks().forEach(t=>t.stop());
+  };
+  recorder.start();
+  $("startRecord").disabled=true;$("stopRecord").disabled=false;$("playRecord").disabled=true;$("sendVoice").disabled=true;
+  recordSeconds=0;status("voiceStatus","● Sedang merekam... 00:00");
+  clearInterval(recordTimer);
+  recordTimer=setInterval(()=>{recordSeconds++;status("voiceStatus",`● Sedang merekam... ${String(Math.floor(recordSeconds/60)).padStart(2,"0")}:${String(recordSeconds%60).padStart(2,"0")}`);if(recordSeconds>=90)stopRecord()},1000);
+ }catch(e){status("voiceStatus","Tidak bisa mulai merekam: "+(e.message||String(e))+" Pastikan izin mikrofon Safari aktif.")}
 }
-function stopRecord(){if(recorder&&recorder.state!=="inactive")recorder.stop();clearInterval(recordTimer);$("startRecord").disabled=false;$("stopRecord").disabled=true}
+function stopRecord(){
+ if(recorder&&recorder.state!=="inactive"){try{recorder.stop()}catch(e){status("voiceStatus","Gagal menghentikan rekaman: "+e.message)}}
+ clearInterval(recordTimer);$("startRecord").disabled=false;$("stopRecord").disabled=true;
+}
 async function sendVoice(){
- const name=$("voiceName").value.trim();if(!name){status("voiceStatus","Isi nama kamu terlebih dahulu.");$("voiceName").focus();return}if(!voiceBlob)return;
+ const name=$("voiceName").value.trim();if(!name){status("voiceStatus","Isi nama kamu terlebih dahulu.");$("voiceName").focus();return}if(!voiceBlob||!voiceBlob.size){status("voiceStatus","Rekam suara terlebih dahulu.");return}
  $("sendVoice").disabled=true;status("voiceStatus","Mengirim voice wishes...");
- try{const ext=voiceBlob.type.includes("ogg")?"ogg":voiceBlob.type.includes("mp4")?"m4a":"webm",file=`${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`,up=await fetch(`${SUPABASE_URL}/storage/v1/object/${VOICE_BUCKET}/${file}`,{method:"POST",headers:{apikey:SUPABASE_ANON_KEY,Authorization:`Bearer ${SUPABASE_ANON_KEY}`,"Content-Type":(voiceBlob.type||"audio/webm").split(";")[0],"x-upsert":"false"},body:voiceBlob});if(!up.ok)throw Error(await up.text());
- const url=`${SUPABASE_URL}/storage/v1/object/public/${VOICE_BUCKET}/${file}`;await api("voice_wishes",{method:"POST",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({guest_name:name,audio_url:url})});
- voiceBlob=null;$("voicePreview").hidden=true;$("voicePreview").src="";if(voiceUrl)URL.revokeObjectURL(voiceUrl);voiceUrl=null;$("playRecord").disabled=true;status("voiceStatus","Voice wish berhasil dikirim. Terima kasih sudah berbagi suara ♡");await loadVoices()
- }catch(e){status("voiceStatus","Voice belum berhasil dikirim: "+e.message+" Pastikan SQL tambahan sudah dijalankan.");$("sendVoice").disabled=false}
+ let stage="menyiapkan file";
+ try{
+  const rawType=(voiceBlob.type||"audio/mp4").split(";")[0].toLowerCase();
+  const ext=rawType.includes("mp4")||rawType.includes("m4a")?"m4a":rawType.includes("ogg")?"ogg":rawType.includes("mpeg")?"mp3":"webm";
+  const contentType=rawType.startsWith("audio/")?rawType:(ext==="m4a"?"audio/mp4":"audio/webm");
+  const file=`${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+  stage="upload audio ke Storage";
+  const up=await fetch(`${SUPABASE_URL}/storage/v1/object/${VOICE_BUCKET}/${encodeURIComponent(file)}`,{
+   method:"POST",headers:{apikey:SUPABASE_ANON_KEY,Authorization:`Bearer ${SUPABASE_ANON_KEY}`,"Content-Type":contentType,"x-upsert":"false"},body:voiceBlob
+  });
+  if(!up.ok)throw Error(`Upload Storage gagal (${up.status}): ${await up.text()}`);
+  const url=`${SUPABASE_URL}/storage/v1/object/public/${VOICE_BUCKET}/${file}`;
+  stage="menyimpan data voice ke database";
+  await api("voice_wishes",{method:"POST",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({guest_name:name,audio_url:url})});
+  voiceBlob=null;$("voicePreview").hidden=true;$("voicePreview").removeAttribute("src");if(voiceUrl)URL.revokeObjectURL(voiceUrl);voiceUrl=null;$("playRecord").disabled=true;
+  status("voiceStatus","Voice wish berhasil dikirim. Terima kasih sudah berbagi suara ♡");await loadVoices();
+ }catch(e){
+  status("voiceStatus",`Gagal saat ${stage}: ${e.message||String(e)}. Rekaman masih tersedia, silakan coba lagi.`);
+  $("sendVoice").disabled=false;
+ }
 }
 async function loadVoices(){try{const rows=await api("voice_wishes?select=guest_name,audio_url,created_at&order=created_at.desc&limit=40"),box=$("voiceList");box.replaceChildren();if(!rows.length){box.textContent="Belum ada rekaman. Jadilah yang pertama mengirim doa!";box.className="status";return}rows.forEach(r=>{const d=document.createElement("div");d.className="voiceItem";const n=document.createElement("strong");n.textContent="🎙 "+(r.guest_name||"Tamu");const a=document.createElement("audio");a.controls=true;a.preload="none";a.src=r.audio_url;d.append(n,a);box.append(d)})}catch(e){$("voiceList").textContent="Voice wishes belum tersedia. Jalankan SQL tambahan di Supabase terlebih dahulu."}}
 async function sendWish(){const name=$("wishName").value.trim(),message=$("wishMessage").value.trim();if(!name||!message){status("wishStatus","Isi nama dan ucapan terlebih dahulu.");return}$("sendWish").disabled=true;status("wishStatus","Mengirim ucapan...");try{await api("wishes",{method:"POST",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({guest_name:name,message})});$("wishMessage").value="";status("wishStatus","Ucapan berhasil dikirim. Terima kasih ♡");await loadWishes()}catch(e){status("wishStatus","Ucapan belum terkirim. Periksa pengaturan Supabase.")}finally{$("sendWish").disabled=false}}
