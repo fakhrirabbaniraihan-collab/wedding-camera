@@ -145,7 +145,7 @@ const SUPABASE_URL="https://axldyyrmootugqviljob.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_QDtNOJseOA_IEVzGNx2YXw_XsAtmkBg";
 const PHOTO_BUCKET="wedding-photos";
 const $=id=>document.getElementById(id);
-let stream=null,facingMode="user",capturedBlob=null,photoMode="single";
+let stream=null,facingMode="user",capturedBlob=null,photoMode="single",pendingPhotoUpload=null;
 const liveFilters={none:"none",warm:"sepia(.18) saturate(1.22) brightness(1.07)",vintage:"sepia(.42) contrast(.92) brightness(1.04)",mono:"grayscale(1) contrast(1.08)",soft:"saturate(.82) brightness(1.1) contrast(.92)",cute:"saturate(1.35) hue-rotate(-8deg) brightness(1.06) contrast(1.03)"};
 function applyLiveEffect(){const v=$("cameraBox").querySelector("video");if(v)v.style.filter=liveFilters[$("photoEffect").value]||"none"}
 function chooseMode(mode){photoMode=mode;$("photoMode").value=mode;$("singleMode").classList.toggle("active",mode==="single");$("stripMode").classList.toggle("active",mode==="strip");const polaroidChoices=$("frameChoices"),stripChoices=$("stripFrameChoices");polaroidChoices.hidden=mode!=="single";polaroidChoices.style.display=mode==="single"?"grid":"none";polaroidChoices.setAttribute("aria-hidden",String(mode!=="single"));stripChoices.hidden=mode!=="strip";stripChoices.style.display=mode==="strip"?"grid":"none";stripChoices.setAttribute("aria-hidden",String(mode!=="strip"));$("frameLabel").textContent=mode==="single"?"Pilih bingkai Polaroid":"Pilih bingkai fotostrip";if(mode==="strip"){const active=document.querySelector("[data-strip-frame].active");if(!active)chooseStripFrame("strip-pink")}else{const active=document.querySelector("#frameChoices [data-frame].active");if(!active)chooseFrame("classic")}}
@@ -155,7 +155,7 @@ async function api(path,options={}){const r=await fetch(`${SUPABASE_URL}/rest/v1
 function status(id,msg){$(id).textContent=msg}
 function guest(){return $("guestName").value.trim()}
 async function openCamera(){
- try{stopCamera();if(!navigator.mediaDevices?.getUserMedia)throw Error("Browser tidak mendukung kamera. Buka website melalui HTTPS.");
+ try{stopCamera();pendingPhotoUpload=null;if(!navigator.mediaDevices?.getUserMedia)throw Error("Browser tidak mendukung kamera. Buka website melalui HTTPS.");
  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facingMode},width:{ideal:1600},height:{ideal:1200}},audio:false});
  const v=document.createElement("video");v.autoplay=true;v.playsInline=true;v.muted=true;v.srcObject=stream;v.style.transform=facingMode==="user"?"scaleX(-1)":"none";$("cameraBox").replaceChildren(v);applyLiveEffect();
  $("takePhoto").disabled=false;$("switchCamera").disabled=false;$("takePhoto").hidden=false;$("retake").hidden=true;$("savePhoto").hidden=true;$("polaroidStage").style.display="none";capturedBlob=null;
@@ -212,19 +212,47 @@ async function takePhoto(){
  const frame=$("frameStyle").value,palettes={classic:{bg:"#ffffff",ink:"#79535e",sub:"#b38d97"},blush:{bg:"#f9e5e9",ink:"#8b5363",sub:"#b8798b"},film:{bg:"#29252a",ink:"#ffffff",sub:"#e7c5ce"},cream:{bg:"#f3ead8",ink:"#725b43",sub:"#a38a68"},lilac:{bg:"#e9def8",ink:"#705783",sub:"#9b83b4"},mint:{bg:"#dcefe3",ink:"#527764",sub:"#789b85"},daisy:{bg:"#fff0b8",ink:"#8a6b31",sub:"#ae8d4e"},cherry:{bg:"#f6d5dc",ink:"#914b5b",sub:"#b97887"},"strip-pink":{bg:"#fff0f5",ink:"#9a526c",sub:"#e5a9bf"},"strip-lilac":{bg:"#f4effc",ink:"#705783",sub:"#c7afe6"},"strip-mint":{bg:"#eff8f1",ink:"#527764",sub:"#b7dbc4"},"strip-film":{bg:"#29252a",ink:"#ffffff",sub:"#e7c5ce"}},pal=palettes[frame]||palettes.classic;
  const shots=[];const total=photoMode==="strip"?3:1;$("takePhoto").disabled=true;$("switchCamera").disabled=true;
  try{for(let i=0;i<total;i++){if(total>1){for(let n=3;n>0;n--){status("cameraStatus",`Pose ${i+1} dari 3 — siap-siap!`);await showBigCountdown(n,i+1)}}const raw=snapCurrentFrame();if(total>1){const side=Math.min(raw.width,raw.height),sq=document.createElement("canvas");sq.width=900;sq.height=900;const qx=sq.getContext("2d"),dx=(raw.width-side)/2,dy=(raw.height-side)/2;qx.drawImage(raw,dx,dy,side,side,0,0,900,900);shots.push(sq)}else shots.push(raw);if(i<total-1)await wait(450)}
- const isStrip=total===3,w=isStrip?900:1000,h=isStrip?900:shots[0].height,gap=isStrip?24:0,margin=isStrip?58:0,head=isStrip?90:0,bottom=isStrip?155:210,c=$("canvas");c.width=w;c.height=head+h*shots.length+gap*(shots.length-1)+bottom;const x=c.getContext("2d");x.fillStyle=pal.bg;x.fillRect(0,0,c.width,c.height);if(isStrip){x.strokeStyle=pal.sub;x.lineWidth=12;x.strokeRect(18,18,w-36,c.height-36);x.fillStyle=pal.ink;x.textAlign="center";x.font="900 48px Arial";x.letterSpacing="3px";x.fillText("E&R  ♡  ✦",w/2,62)}shots.forEach((shot,i)=>{const yy=head+i*(h+gap);if(isStrip){x.fillStyle="#ffffff";x.fillRect(margin-10,yy-10,w-2*margin+20,h+20);x.drawImage(shot,margin,yy,w-2*margin,h);x.fillStyle=pal.ink;x.textAlign="left";x.font="bold 42px Arial";x.fillText(["♡","✦","☆"][i],22,yy+h/2)}else{x.drawImage(shot,0,yy,w,h)}});if(isStrip){const fy=c.height-bottom+40;x.fillStyle=pal.ink;x.textAlign="center";x.font="bold 54px Arial";x.fillText("♡  ✦  🧸  ✦  ♡",w/2,fy+35);x.font="bold 28px Arial";x.fillText("E&R",w/2,fy+82)}else{x.fillStyle=pal.sub;x.textAlign="center";x.font="700 34px Arial";x.letterSpacing="5px";x.fillText("E&R",w/2,c.height-bottom+42);x.fillStyle=pal.ink;x.font="600 48px Georgia";x.letterSpacing="0px";x.fillText("♡   ✦   ♡",w/2,c.height-bottom+94);x.fillStyle=pal.sub;x.font="20px Arial";x.letterSpacing="4px";x.fillText("A DAY TO REMEMBER",w/2,c.height-bottom+145)}
+ const isStrip=total===3,w=isStrip?900:1000,cell=isStrip?780:0,h=isStrip?cell:shots[0].height,gap=isStrip?24:0,margin=isStrip?60:0,head=isStrip?90:0,bottom=isStrip?155:210,c=$("canvas");c.width=w;c.height=head+h*shots.length+gap*(shots.length-1)+bottom;const x=c.getContext("2d");x.fillStyle=pal.bg;x.fillRect(0,0,c.width,c.height);if(isStrip){x.strokeStyle=pal.sub;x.lineWidth=12;x.strokeRect(18,18,w-36,c.height-36);x.fillStyle=pal.ink;x.textAlign="center";x.font="900 48px Arial";x.letterSpacing="3px";x.fillText("E&R  ♡  ✦",w/2,62)}shots.forEach((shot,i)=>{const yy=head+i*(h+gap);if(isStrip){x.fillStyle="#ffffff";x.fillRect(margin-10,yy-10,cell+20,cell+20);x.drawImage(shot,0,0,shot.width,shot.height,margin,yy,cell,cell);x.fillStyle=pal.ink;x.textAlign="left";x.font="bold 42px Arial";x.fillText(["♡","✦","☆"][i],22,yy+h/2)}else{x.drawImage(shot,0,yy,w,h)}});if(isStrip){const fy=c.height-bottom+40;x.fillStyle=pal.ink;x.textAlign="center";x.font="bold 54px Arial";x.fillText("♡  ✦  🧸  ✦  ♡",w/2,fy+35);x.font="bold 28px Arial";x.fillText("E&R",w/2,fy+82)}else{x.fillStyle=pal.sub;x.textAlign="center";x.font="700 34px Arial";x.letterSpacing="5px";x.fillText("E&R",w/2,c.height-bottom+42);x.fillStyle=pal.ink;x.font="600 48px Georgia";x.letterSpacing="0px";x.fillText("♡   ✦   ♡",w/2,c.height-bottom+94);x.fillStyle=pal.sub;x.font="20px Arial";x.letterSpacing="4px";x.fillText("A DAY TO REMEMBER",w/2,c.height-bottom+145)}
  const compressed=await compressCanvasToMax(c,3*1024*1024);capturedBlob=compressed;const u=URL.createObjectURL(compressed);$("previewImg").src=u;$("previewFrame").className="polaroid frame-"+frame+(total===3?" photo-strip":"");$("polaroidStage").style.display="flex";$("takePhoto").hidden=true;$("retake").hidden=false;$("savePhoto").hidden=false;$("savePhoto").disabled=false;status("cameraStatus",`${total===3?"Foto strip 3 pose":"Hasil foto"} siap! Ukuran ${(compressed.size/1024/1024).toFixed(2)} MB (maksimal 3 MB). Simpan ke galeri website ♡`)
  }catch(e){status("cameraStatus",e.message||"Gagal mengambil foto.")}finally{$("takePhoto").disabled=false;$("switchCamera").disabled=false}
 }
 async function saveToDevice(){if(!capturedBlob)return;const file=new File([capturedBlob],`Raihan-Erlinda-${Date.now()}.jpg`,{type:"image/jpeg"});try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Foto Raihan & Erlinda",text:"Kenangan dari wedding Raihan & Erlinda ♡"});status("cameraStatus","Pilih Simpan Gambar di menu berbagi untuk memasukkannya ke Foto/Galeri HP ♡")}else{const url=URL.createObjectURL(capturedBlob),a=document.createElement("a");a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);status("cameraStatus","Foto diunduh. Buka hasil unduhan untuk menyimpannya ke galeri HP ♡")}}catch(e){if(e.name!=="AbortError")status("cameraStatus","Tidak bisa membuka menu simpan: "+e.message)}}
 
+async function getPendingPhotoBlob(){
+ if(capturedBlob)return capturedBlob;
+ const preview=$("previewImg");
+ if($("polaroidStage").style.display!=="none" && preview?.src?.startsWith("blob:")){
+  const response=await fetch(preview.src);if(response.ok){capturedBlob=await response.blob();return capturedBlob;}
+ }
+ return null;
+}
 async function savePhoto(){
- if(!guest()){status("cameraStatus","Isi nama kamu dulu ya.");$("guestName").focus();return}if(!capturedBlob)return;
- $("savePhoto").disabled=true;status("cameraStatus","Sedang menyimpan kenangan...");
- try{const file=`${Date.now()}-${Math.random().toString(36).slice(2,8)}.jpg`,up=await fetch(`${SUPABASE_URL}/storage/v1/object/${PHOTO_BUCKET}/${file}`,{method:"POST",headers:{apikey:SUPABASE_ANON_KEY,"Content-Type":"image/jpeg","x-upsert":"false"},body:capturedBlob});if(!up.ok)throw Error(await up.text());
- const url=`${SUPABASE_URL}/storage/v1/object/public/${PHOTO_BUCKET}/${file}`;await api("photos",{method:"POST",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({guest_name:guest(),photo_url:url})});
- status("cameraStatus","Yeay! Foto berhasil masuk ke galeri website. Kamu bisa ambil foto lagi atau lanjut ke ucapan ♡");capturedBlob=null;stopCamera();$("cameraBox").innerHTML='<div class="placeholder">Momen manismu sudah tersimpan ♡<br>Ambil foto lagi atau lanjut ke ucapan.</div>';$("morePhoto").hidden=false;$("takePhoto").hidden=true;$("retake").hidden=true;$("savePhoto").hidden=true;$("polaroidStage").style.display="none";await loadGallery();return true
- }catch(e){status("cameraStatus","Belum berhasil menyimpan: "+e.message);$("savePhoto").disabled=false;return false}
+ if(!guest()){status("cameraStatus","Isi nama kamu dulu ya.");$("guestName").focus();return false}
+ const blob=await getPendingPhotoBlob();
+ if(!blob){status("cameraStatus","Belum ada foto baru yang perlu disimpan. Ambil foto terlebih dahulu ya ♡");return false}
+ const saveButton=$("savePhoto"),nextButton=$("toWishes");
+ if(saveButton)saveButton.disabled=true;if(nextButton)nextButton.disabled=true;
+ status("cameraStatus","Sedang mengunggah foto ke galeri website. Jangan tutup halaman dulu ya... ♡");
+ try{
+  if(!pendingPhotoUpload){
+   const file=`${Date.now()}-${Math.random().toString(36).slice(2,8)}.jpg`;
+   pendingPhotoUpload={file,url:`${SUPABASE_URL}/storage/v1/object/public/${PHOTO_BUCKET}/${file}`,uploaded:false,blob};
+  }
+  if(!pendingPhotoUpload.uploaded){
+   const up=await fetch(`${SUPABASE_URL}/storage/v1/object/${PHOTO_BUCKET}/${pendingPhotoUpload.file}`,{method:"POST",headers:{apikey:SUPABASE_ANON_KEY,"Content-Type":"image/jpeg","x-upsert":"false"},body:pendingPhotoUpload.blob});
+   if(!up.ok)throw Error("Upload foto gagal: "+(await up.text()));
+   pendingPhotoUpload.uploaded=true;
+  }
+  await api("photos",{method:"POST",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({guest_name:guest(),photo_url:pendingPhotoUpload.url})});
+  pendingPhotoUpload=null;capturedBlob=null;
+  status("cameraStatus","Berhasil! Foto sudah tersimpan di galeri website ♡");
+  stopCamera();$("cameraBox").innerHTML='<div class="placeholder">Momen manismu sudah tersimpan di galeri website ♡<br>Ambil foto lagi atau lanjut ke ucapan.</div>';
+  $("morePhoto").hidden=false;$("takePhoto").hidden=true;$("retake").hidden=true;$("savePhoto").hidden=true;$("polaroidStage").style.display="none";
+  await loadGallery();return true;
+ }catch(e){
+  status("cameraStatus","Foto belum tersimpan. "+(e.message||"Periksa koneksi dan izin Supabase.")+" Tekan Lanjut ke ucapan lagi untuk mencoba ulang.");
+  if(saveButton)saveButton.disabled=false;return false;
+ }finally{if(nextButton)nextButton.disabled=false}
 }
 let galleryRows=[],galleryPage=1,wishRows=[],wishPage=1;const PAGE_SIZE=12;
 function drawPager(id,page,total,onPage){const box=$(id);box.replaceChildren();const pages=Math.ceil(total/PAGE_SIZE);if(pages<2)return;const prev=document.createElement("button");prev.className="secondary";prev.textContent="← Sebelumnya";prev.disabled=page<=1;prev.onclick=()=>onPage(page-1);const info=document.createElement("span");info.className="pageInfo";info.textContent=`Halaman ${page} dari ${pages}`;const next=document.createElement("button");next.className="secondary";next.textContent="Berikutnya →";next.disabled=page>=pages;next.onclick=()=>onPage(page+1);box.append(prev,info,next)}
@@ -245,7 +273,7 @@ function openInvitation(){document.body.classList.add("opened");$("envelopeScree
 $("openEnvelopeButton").onclick=()=>{openInvitation();showStep("nameStep",1)};$("previewGalleryButton").onclick=()=>{openInvitation();showStep("previewStep",0);loadGallery()};$("openEnvelope").onclick=()=>{openInvitation();showStep("nameStep",1)};$("openEnvelope").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){openInvitation();showStep("nameStep",1)}};
 function returnToEnvelope(){document.body.classList.remove("opened");$("envelopeScreen").style.display="grid";requestAnimationFrame(()=>$("envelopeScreen").classList.remove("hide"));document.querySelectorAll(".stepCard").forEach(el=>el.classList.remove("active"));$("progress").style.display="none";window.scrollTo({top:0,behavior:"smooth"})}
 $("previewBackToEnvelope").onclick=returnToEnvelope;$("startFromPreview").onclick=()=>showStep("nameStep",1);$("backToPreview").onclick=()=>showStep("previewStep",0);$("toPhoto").onclick=()=>{if(!guest()){$("guestName").focus();return}$("wishName").value=guest();showStep("camera",2)};$("backToName").onclick=()=>{stopCamera();showStep("nameStep",1)};$("backToWishes").onclick=()=>showStep("wishesSection",3);
-$("toWishes").onclick=async()=>{if(capturedBlob){status("cameraStatus","Menyimpan foto ke galeri website sebelum lanjut... ♡");const saved=await savePhoto();if(!saved)return}stopCamera();$("wishName").value=guest();showStep("wishesSection",3)};
+$("toWishes").onclick=async()=>{const hasPreview=$("polaroidStage").style.display!=="none";if(capturedBlob||hasPreview){const saved=await savePhoto();if(!saved)return}stopCamera();$("wishName").value=guest();showStep("wishesSection",3)};
 $("backToPhoto").onclick=()=>showStep("camera",2);
 $("morePhoto").onclick=()=>{ $("morePhoto").hidden=true;$("cameraBox").innerHTML='<div class="placeholder">♡<br>Siap untuk foto berikutnya?<br><small>Tekan “Buka kamera” untuk mulai</small></div>';$("openCamera").hidden=false;$("openCamera").disabled=false;$("polaroidStage").style.display="none";status("cameraStatus","Ambil foto sebanyak yang kamu mau ♡");openCamera()};
 $("backToTop").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
